@@ -18,6 +18,7 @@
 #include "cfg_main.h"
 #include "cmsis_os.h"
 #include "error_manager.h"
+#include "number_utils.h"
 #include <string.h>
 #include <stdint.h>
 #include <stdbool.h>
@@ -36,7 +37,7 @@
 
 /* Private macro -------------------------------------------------------------*/
 
-#define MIN(a, b)                         ((a < b) ? (a) : (b))
+
 
 /* Private variables ---------------------------------------------------------*/
 

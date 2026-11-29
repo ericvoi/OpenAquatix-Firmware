@@ -19,6 +19,7 @@
 #include "cfg_main.h"
 #include "filt_main.h"
 #include "arm_math.h"
+#include "number_utils.h"
 #include "error_manager.h"
 #include "cmsis_os.h"
 #include <math.h>
@@ -55,7 +56,7 @@ typedef enum {
 
 /* Private macro -------------------------------------------------------------*/
 
-#define MIN(x, y) (((x) < (y)) ? (x) : (y))
+
 
 /* Private variables ---------------------------------------------------------*/
 

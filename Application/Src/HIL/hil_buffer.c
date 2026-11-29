@@ -18,6 +18,7 @@
 #include "usb_main.h"
 #include "error_manager.h"
 #include "mess_filt_resources.h"
+#include "number_utils.h"
 #include <stdint.h>
 #include <string.h>
 
@@ -64,7 +65,7 @@ _Static_assert((sizeof(HilTxData_t) == USB_HS_PACKET_SIZE), "Tx data packets mus
 
 /* Private macro -------------------------------------------------------------*/
 
-#define MIN(x, y) ((x < y) ? (x) : (y))
+
 
 /* Private variables ---------------------------------------------------------*/
 
@@ -308,7 +309,7 @@ void HilBuf_ReadRxPackets(void)
       break;
     }
 
-    // Spec §3.2: ring-full / busy drops leave next_packet_index in place so
+    // ring-full / busy drops leave next_packet_index in place so
     // the host sees drift. The host can't retransmit the dropped packet, so
     // strict equality here would deadlock RX permanently after a single drop.
     // Forward-tolerant resync: if the incoming index is ahead of expected

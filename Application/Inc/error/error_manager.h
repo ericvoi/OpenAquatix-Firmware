@@ -30,7 +30,7 @@ extern "C" {
   X(ERROR_SEVERITY_RESET_SUBSYS, "Reset subsytem") \
   X(ERROR_SEVERITY_DISABLE_SUBSYS, "Disable subsytem") \
   X(ERROR_SEVERITY_FULL_RESET, "Full reset") \
-  X(ERROR_SEVERITY_UNRECOVERABLE, "Fatal loop")
+  X(ERROR_SEVERITY_UNRECOVERABLE, "Fatal loop") // Typically used for programming errors if they will be encountered during testing
 
 DECLARE_ENUM(ERROR_SEVERITY_TABLE, NUM_ERROR_SEVERITY, ErrorSeverity_t)
 
@@ -134,7 +134,12 @@ typedef struct {
   /* --- Feedback Tests --- */                                                                                                          \
   X(ERROR_FBK_TEST_COMPARE,               ERROR_SEVERITY_WARN,            "Error creating reference message",         SUBSYS_NONE)      \
   X(ERROR_FEEDBACK_TEST_INITIALIZATION,   ERROR_SEVERITY_DISABLE_SUBSYS,  "Error initializing feedback tests",        SUBSYS_FBK_TESTS) \
-  X(ERROR_FBK_TEST_INDEX,                 ERROR_SEVERITY_DISABLE_SUBSYS,  "Invalid feedback test index",              SUBSYS_FBK_TESTS)
+  X(ERROR_FBK_TEST_INDEX,                 ERROR_SEVERITY_DISABLE_SUBSYS,  "Invalid feedback test index",              SUBSYS_FBK_TESTS) \
+                                                                                                                                        \
+  X(ERROR_INVALID_BULK_ITF,               ERROR_SEVERITY_UNRECOVERABLE,   "Tried to send data on invalid bulk itf",   SUBSYS_NONE)      \
+  X(ERROR_BULK_ITF_INIT,                  ERROR_SEVERITY_UNRECOVERABLE,   "Bulk USB interface init failed",           SUBSYS_NONE)      \
+  X(ERROR_BULK_BUF_OVERRUN,               ERROR_SEVERITY_WARN,            "Bulk itf buffer full. Data dropped",       SUBSYS_NONE)      \
+  X(ERROR_BULK_ITF_GENERAL,               ERROR_SEVERITY_UNRECOVERABLE,   "Tried to read non-existant bulk data",     SUBSYS_NONE)
 
 #define XERROR_ENUM(error, severity, description, subsystem) error,
 

@@ -49,6 +49,7 @@
 #include "tusb.h"
 #include "usb_main.h"
 #include "hil_main.h"
+#include "bulk_main.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -213,6 +214,18 @@ const osThreadAttr_t hil_task_attributes = {
   .stack_size = sizeof(hil_task_buffer),
   .priority = (osPriority_t) osPriorityHigh6,
 };
+/* Definitions for bulk_task */
+osThreadId_t bulk_taskHandle;
+uint32_t bulk_task_buffer[ 512 ];
+osStaticThreadDef_t bulk_task_control_block;
+const osThreadAttr_t bulk_task_attributes = {
+  .name = "bulk_task",
+  .cb_mem = &bulk_task_control_block,
+  .cb_size = sizeof(bulk_task_control_block),
+  .stack_mem = &bulk_task_buffer[0],
+  .stack_size = sizeof(bulk_task_buffer),
+  .priority = (osPriority_t) osPriorityHigh5,
+};
 /* Definitions for dau_uart_mutex */
 osMutexId_t dau_uart_mutexHandle;
 const osMutexAttr_t dau_uart_mutex_attributes = {
@@ -256,6 +269,7 @@ void startDacTask(void *argument);
 void startMacTask(void *argument);
 void startFiltTask(void *argument);
 void startHilTask(void *argument);
+void startBulkTask(void *argument);
 
 /* USER CODE BEGIN PFP */
 static void usbHsInit(void);
@@ -490,6 +504,8 @@ int main(void)
 
   /* creation of hil_task */
   hil_taskHandle = osThreadNew(startHilTask, NULL, &hil_task_attributes);
+
+  bulk_taskHandle = osThreadNew(startBulkTask, NULL, &bulk_task_attributes);
 
   /* USER CODE BEGIN RTOS_THREADS */
   /* add threads, ... */
@@ -1730,6 +1746,11 @@ void startHilTask(void *argument)
   /* USER CODE BEGIN startHilTask */
   HIL_StartTask(argument);
   /* USER CODE END startHilTask */
+}
+
+void startBulkTask(void *argument)
+{
+  BULK_StartTask(argument);
 }
 
  /* MPU Configuration */

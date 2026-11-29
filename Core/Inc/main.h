@@ -48,6 +48,7 @@ typedef enum {
   FILT_TASK,
   USB_TASK,
   HIL_TASK,
+  BULK_TASK,
   NUM_TASKS
 } TaskIds_t;
 

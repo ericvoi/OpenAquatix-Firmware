@@ -92,6 +92,7 @@ include_directories(
     Application/Inc/FILT
     Application/Inc/HIL
     Application/Inc/USB
+    Application/Inc/BULK
 )
 
 # ── Sources ───────────────────────────────────────────────────────────────────

@@ -13,13 +13,12 @@
 #include "stm32h7xx_hal.h"
 #include "dac_waveform.h"
 #include "dac_main.h"
-#include "mess_filt_resources.h"
 #include "mess_modulate.h"
 #include "mess_dac_resources.h"
-#include "cfg_defaults.h"
 #include "cfg_parameters.h"
 #include "sleep/wakeup_tones.h"
 #include "mess_ranging.h"
+#include "number_utils.h"
 #include "FreeRTOS.h"
 #include "cmsis_os.h"
 #include "error_manager.h"
@@ -62,7 +61,7 @@ typedef struct {
 
 /* Private macro -------------------------------------------------------------*/
 
-#define MIN(a, b)          ((a < b) ? (a) : (b))
+
 
 /* Private variables ---------------------------------------------------------*/
 

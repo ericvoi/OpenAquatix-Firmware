@@ -21,6 +21,7 @@
 #include "error_manager.h"
 #include "uam_math.h"
 #include "goertzel.h"
+#include "number_utils.h"
 
 #include <stdbool.h>
 #include <math.h>
@@ -43,8 +44,7 @@ typedef struct {
 
 /* Private macro -------------------------------------------------------------*/
 
-#define MIN(a, b)     ((a < b) ? (a) : (b))
-#define MAX(a, b)     ((a > b) ? (a) : (b))
+
 
 /* Private variables ---------------------------------------------------------*/
 

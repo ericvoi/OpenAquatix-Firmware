@@ -15,6 +15,7 @@
 #include "filt_main.h"
 #include "error_manager.h"
 #include "stm32h7xx_hal.h"
+#include "number_utils.h"
 #include <string.h>
 
 /* Private typedef -----------------------------------------------------------*/
@@ -31,7 +32,7 @@ typedef struct {
 
 /* Private macro -------------------------------------------------------------*/
 
-#define MIN(a, b) ((a < b) ? (a) : (b))
+
 
 /* Private variables ---------------------------------------------------------*/
 

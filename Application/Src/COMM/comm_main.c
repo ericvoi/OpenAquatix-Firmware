@@ -27,7 +27,6 @@
 
 #include "cfg_main.h"
 #include "cfg_parameters.h"
-#include "cfg_defaults.h"
 
 #include <ctype.h>
 #include <string.h>
@@ -55,8 +54,7 @@ typedef struct {
 
 /* Private macro -------------------------------------------------------------*/
 
-#define MIN(a, b)                 (((a) < (b)) ? (a) : (b))
-#define MAX(a, b)                 (((a) > (b)) ? (a) : (b))
+
 
 /* Private variables ---------------------------------------------------------*/
 

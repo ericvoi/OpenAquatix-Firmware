@@ -151,7 +151,7 @@ void HilManager_SetState(HilState_t new_state);
  *
  * `next_packet_index` is sampled from the ring buffer counter inside this
  * function (as late as possible before the USB write) so the reported value
- * reflects state closer to transmission, per spec §3.2 capture-timing note.
+ * reflects state closer to transmission
  *
  * @param buffer_fill The number of samples in the buffer
  * @param buffer_size The total buffer capacity (in samples)

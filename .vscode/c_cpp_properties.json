@@ -4,6 +4,8 @@
     {
       "name": "STM32",
       "compileCommands": "${workspaceFolder}/build/compile_commands.json",
+      "compilerPath": "${env:OPENAQUATIX_TOOLCHAIN_DIR}/arm-none-eabi-gcc",
+      "compilerArgs": ["-mcpu=cortex-m7", "-mthumb", "-mfpu=fpv5-d16", "-mfloat-abi=hard"],
       "includePath": ["${workspaceFolder}/**"],
       "defines": ["STM32H723xx", "USE_HAL_DRIVER", "USE_PWR_LDO_SUPPLY", "ARM_MATH_CM7"],
       "cStandard": "c11",

@@ -18,6 +18,7 @@
 #include "mess_packet.h"
 #include "number_utils.h"
 #include "error_manager.h"
+#include "number_utils.h"
 #include <stdbool.h>
 #include <string.h>
 
@@ -55,7 +56,7 @@ typedef struct {
 
 /* Private macro -------------------------------------------------------------*/
 
-#define MIN(x, y) ((x < y) ? (x) : (y))
+
 
 /* Private variables ---------------------------------------------------------*/
 
