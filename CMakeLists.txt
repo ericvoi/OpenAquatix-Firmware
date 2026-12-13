@@ -93,6 +93,7 @@ include_directories(
     Application/Inc/HIL
     Application/Inc/USB
     Application/Inc/BULK
+    Application/Inc/BULK/internal
 )
 
 # ── Sources ───────────────────────────────────────────────────────────────────

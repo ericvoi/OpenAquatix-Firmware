@@ -16,16 +16,14 @@ extern "C" {
 #endif
 
 /* Includes ------------------------------------------------------------------*/
-#include "stm32h7xx_hal.h"
+
 
 
 /* Private includes ----------------------------------------------------------*/
 
-// Varies based on the order in which these are initialized in usb_descriptors.c
 #define CDC_ITF_HMI             0
 
-#define VENDOR_ITF_HIL_STREAM   0
-#define VENDOR_ITF_HIL_CONTROL  1
+#define VENDOR_ITF_BULK         0
 
 /* Exported types ------------------------------------------------------------*/
 

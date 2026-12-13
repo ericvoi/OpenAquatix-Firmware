@@ -60,18 +60,14 @@ uint8_t const* tud_descriptor_device_cb(void) {
 // Endpoints: 1 notify (interrupt IN), 1 data OUT, 1 data IN
 #define CONFIG_TOTAL_LEN    ( TUD_CONFIG_DESC_LEN      \
                             + TUD_CDC_DESC_LEN         \
-                            + TUD_VENDOR_BULK_DESC_LEN \
                             + TUD_VENDOR_BULK_DESC_LEN )
 
 #define EPNUM_CDC_NOTIFY      0x81    // EP1 IN  (interrupt, for line state)
 #define EPNUM_CDC_OUT         0x02    // EP2 OUT (bulk, host->device)
 #define EPNUM_CDC_IN          0x82    // EP2 IN  (bulk, device->host)
 
-#define EPNUM_HIL_STREAM_OUT  0x03    // EP3 OUT (bulk, host->DAC)
-#define EPNUM_HIL_STREAM_IN   0x83    // EP3 IN  (bulk, ADC->host)
-
-#define EPNUM_HIL_CONTROL_OUT 0x04    // EP4 OUT (bulk, commands for HIL)
-#define EPNUM_HIL_CONTROL_IN  0x84    // EP4 IN  (bulk, HIL command responses)
+#define EPNUM_BULK_OUT        0x03    // EP3 OUT (bulk, host->modem, all logical itfs)
+#define EPNUM_BULK_IN         0x83    // EP3 IN  (bulk, modem->host, all logical itfs)
 
 uint8_t const desc_configuration[] = {
   // Config descriptor
@@ -95,21 +91,12 @@ uint8_t const desc_configuration[] = {
     512                 // data EP size
   ),
 
-  // HIL stream: interface 2, EP3 OUT + EP3 IN
+  // Bulk: interface 2, EP3 OUT + EP3 IN. Carries every logical bulk itf
   TUD_VENDOR_BULK_DESCRIPTOR(
-    ITF_NUM_HIL_STREAM,
+    ITF_NUM_BULK,
     5,                    // string index
-    EPNUM_HIL_STREAM_OUT,
-    EPNUM_HIL_STREAM_IN,
-    512                   // HS bulk max packet
-  ),
-
-  // HIL control: interface 3, EP4 OUT + EP4 IN
-  TUD_VENDOR_BULK_DESCRIPTOR(
-    ITF_NUM_HIL_CONTROL,
-    6,                    // string index
-    EPNUM_HIL_CONTROL_OUT,
-    EPNUM_HIL_CONTROL_IN,
+    EPNUM_BULK_OUT,
+    EPNUM_BULK_IN,
     512                   // HS bulk max packet
   ),
 };
@@ -128,8 +115,7 @@ char const* string_desc_arr[] = {
   "OpenAquatix Modem",             // 2: Product
   "OA-2-1",                        // 3: Serial Number
   "HMI",                           // 4: CDC Interface
-  "HIL Stream",                    // 5: HIL Stream Interface
-  "HIL Control",                   // 6: HIL Stream Control
+  "Bulk",                          // 5: Bulk Interface
 };
 
 static uint16_t desc_str[32];

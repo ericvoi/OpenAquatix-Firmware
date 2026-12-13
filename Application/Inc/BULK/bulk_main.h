@@ -26,10 +26,14 @@ extern "C" {
 /* Exported types ------------------------------------------------------------*/
 
 typedef enum {
-  BULK_EVT_TX_CPLT = 0x1U,
-  BULK_EVT_RX_CPLT = 0x2U,
-  BULK_EVT_SUB     = 0x4U
+  BULK_EVT_TX_CPLT    = 0x1U, // TinyUSB finished sending: room to queue more
+  BULK_EVT_RX_CPLT    = 0x2U, // TinyUSB received data on the bulk itf
+  BULK_EVT_TX_PENDING = 0x4U, // BulkItf_Send queued a packet or started a partial one
+  BULK_EVT_UNMOUNT    = 0x8U  // Host disconnected
 } BulkEvents_t;
+
+#define BULK_EVT_ALL        (BULK_EVT_TX_CPLT | BULK_EVT_RX_CPLT | \
+                             BULK_EVT_TX_PENDING | BULK_EVT_UNMOUNT)
 
 /* Exported constants --------------------------------------------------------*/
 

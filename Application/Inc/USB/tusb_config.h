@@ -33,9 +33,9 @@ extern "C" {
 #define CFG_TUD_CDC               1
 #define CFG_TUD_CDC_RX_BUFSIZE    1024
 #define CFG_TUD_CDC_TX_BUFSIZE    1024
-#define CFG_TUD_VENDOR            2
-// 4 KB = 8 × 512 B HS packets. Gives ~2 ms of cushion against HIL-task
-// scheduling latency at the observed 1960 pkt/s rate
+#define CFG_TUD_VENDOR            1 // Single bulk itf. Logical itfs are multiplexed by BULK
+// 4 KB = 8 × 512 B HS packets. Cushion against BULK-task scheduling latency;
+// the bulk packet buffer is the main buffer behind it. Size could be played with
 #define CFG_TUD_VENDOR_RX_BUFSIZE 4096
 #define CFG_TUD_VENDOR_TX_BUFSIZE 4096
 
@@ -51,8 +51,7 @@ extern "C" {
 typedef enum {
   ITF_NUM_CDC = 0,
   ITF_NUM_CDC_DATA,
-  ITF_NUM_HIL_STREAM,
-  ITF_NUM_HIL_CONTROL,
+  ITF_NUM_BULK,
   ITF_NUM_TOTAL
 } TusbInterfaces_t;
 

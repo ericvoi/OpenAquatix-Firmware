@@ -12,7 +12,7 @@
 
 #include "tusb.h"
 #include "usb_main.h"
-#include "hil_main.h"
+#include "bulk_main.h"
 #include "error_manager.h"
 #include "hmi_usb.h"
 #include <stdint.h>
@@ -31,7 +31,7 @@
 
 /* Private variables ---------------------------------------------------------*/
 
-extern osThreadId_t hil_taskHandle;
+extern osThreadId_t bulk_taskHandle;
 
 /* Private function prototypes -----------------------------------------------*/
 
@@ -55,11 +55,8 @@ void tud_vendor_rx_cb(uint8_t itf, uint8_t const* buffer, uint16_t bufsize)
   (void) (buffer);
   (void) (bufsize);
   switch (itf) {
-    case VENDOR_ITF_HIL_STREAM:
-      osThreadFlagsSet(hil_taskHandle, HIL_EVT_STREAM_RX_RDY);
-      break;
-    case VENDOR_ITF_HIL_CONTROL:
-      osThreadFlagsSet(hil_taskHandle, HIL_EVT_CONTROL_CMD);
+    case VENDOR_ITF_BULK:
+      osThreadFlagsSet(bulk_taskHandle, BULK_EVT_RX_CPLT);
       break;
     default:
       REGISTER_ERROR(ERROR_UNHANDLED_CASE);
@@ -70,14 +67,18 @@ void tud_vendor_tx_cb(uint8_t itf, uint32_t sent_bytes)
 {
   (void) (sent_bytes);
   switch (itf) {
-    case VENDOR_ITF_HIL_STREAM:
-      osThreadFlagsSet(hil_taskHandle, HIL_EVT_STREAM_TX_CPLT);
-      break;
-    case VENDOR_ITF_HIL_CONTROL:
+    case VENDOR_ITF_BULK:
+      osThreadFlagsSet(bulk_taskHandle, BULK_EVT_TX_CPLT);
       break;
     default:
-    REGISTER_ERROR(ERROR_UNHANDLED_CASE);
+      REGISTER_ERROR(ERROR_UNHANDLED_CASE);
   }
+}
+
+// Host disconnected/reset: BULK drops subscriptions and queued TX packets
+void tud_umount_cb(void)
+{
+  osThreadFlagsSet(bulk_taskHandle, BULK_EVT_UNMOUNT);
 }
 
 /* Private function definitions ----------------------------------------------*/

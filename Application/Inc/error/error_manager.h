@@ -139,7 +139,11 @@ typedef struct {
   X(ERROR_INVALID_BULK_ITF,               ERROR_SEVERITY_UNRECOVERABLE,   "Tried to send data on invalid bulk itf",   SUBSYS_NONE)      \
   X(ERROR_BULK_ITF_INIT,                  ERROR_SEVERITY_UNRECOVERABLE,   "Bulk USB interface init failed",           SUBSYS_NONE)      \
   X(ERROR_BULK_BUF_OVERRUN,               ERROR_SEVERITY_WARN,            "Bulk itf buffer full. Data dropped",       SUBSYS_NONE)      \
-  X(ERROR_BULK_ITF_GENERAL,               ERROR_SEVERITY_UNRECOVERABLE,   "Tried to read non-existant bulk data",     SUBSYS_NONE)
+  X(ERROR_BULK_ITF_GENERAL,               ERROR_SEVERITY_UNRECOVERABLE,   "Tried to read non-existant bulk data",     SUBSYS_NONE)      \
+  X(ERROR_BULK_RX_DROPPED,                ERROR_SEVERITY_WARN,            "Bulk rx pkt for closed/invalid itf",       SUBSYS_NONE)      \
+  X(ERROR_BULK_USB_FRAMING,               ERROR_SEVERITY_WARN,            "Bulk USB transfer not a full packet",      SUBSYS_NONE)      \
+  X(ERROR_BULK_RX_UNCOMMITTED,            ERROR_SEVERITY_WARN,            "Dropping incomplete RX packet",            SUBSYS_NONE)      \
+  X(ERROR_BULK_TX_DROPPED,                ERROR_SEVERITY_WARN,            "Dropped bulk itf TX packet",               SUBSYS_NONE)      \
 
 #define XERROR_ENUM(error, severity, description, subsystem) error,
 

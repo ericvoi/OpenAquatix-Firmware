@@ -26,6 +26,7 @@ extern "C" {
 
 /* Exported types ------------------------------------------------------------*/
 
+// The id is the header of every packet on the wire, so append only
 typedef enum {
   BULK_ITF_SUB = 0,
   BULK_ITF_HIL_TX,
@@ -38,28 +39,59 @@ typedef enum {
   NUM_BULK_ITFS
 } BulkInterfaceIds_t;
 
-#define BULK_BUF_SIZE_BYTES         (1 << 16) // Must be a power of 2 greater than 512
-#define BULK_PKT_SIZE               512
-#define BULK_BUF_SIZE_PKTS          (BULK_BUF_SIZE_BYTES / BULK_PKT_SIZE)
-
-typedef uint16_t BulkItfOverhead_t;
-
 /* Exported constants --------------------------------------------------------*/
 
 
 
 /* Exported macro ------------------------------------------------------------*/
 
-#define BULK_ITF_BUFFER_MASK      (BULK_BUF_SIZE_PKTS - 1)
-#define BULK_ITF_OVERHEAD_SIZE    (sizeof(BulkItfOverhead_t))
+// Bytes of data in every packet after the itf id header
+#define BULK_PAYLOAD_SIZE           510
 
 /* Exported functions prototypes ---------------------------------------------*/
 
-void BulkItf_Init(void);
-void BulkItf_Send(BulkInterfaceIds_t id, uint8_t* data, uint16_t data_len);
-bool BulkItf_Peek(BulkInterfaceIds_t id, void** data);
-void BulkItf_ClearRxPkt(BulkInterfaceIds_t id);
-uint16_t BulkItf_NumRxPkts(BulkInterfaceIds_t id);
+/**
+ * @brief Publishes data on an OUT itf. Does nothing if the host has not
+ * subscribed to it
+ *
+ * @param id OUT itf to send on
+ * @param data Data to send. Copied before returning
+ * @param data_len Number of bytes in data
+ */
+void BulkItf_Send(BulkInterfaceIds_t id, const void* data, uint16_t data_len);
+
+/**
+ * @brief Checks whether an interface is subscribed to.
+ * 
+ * Useful to avoid expensive formatting of data when it is not necessary. Not
+ * necessary for uncommon writes or writes without formatting since there is
+ * a cheap and early return in the send path
+ * 
+ * @param id OUT itf to check
+ * @return true if subscribed, false otherwise
+ */
+bool BulkItf_IsSubscribed(BulkInterfaceIds_t id);
+
+/**
+ * @brief Looks at the oldest packet received on an IN itf WITHOUT REMOVING IT.
+ * Lock-free, so safe on a real-time path
+ *
+ * @param id IN itf to read
+ * @param payload Output: the packet's BULK_PAYLOAD_SIZE byte payload, or NULL
+ * if none is queued. Pass NULL to only count packets
+ * @return Number of packets queued on the itf, including the one returned
+ *
+ * @note The payload stays valid until BulkItf_Pop is called for this itf
+ */
+uint8_t BulkItf_Peek(BulkInterfaceIds_t id, const void** payload);
+
+/**
+ * @brief I have read the RX packet entirely and no longer need it.
+ * Lock-free, so safe on a real-time path
+ *
+ * @param id IN itf whose packet was returned by BulkItf_Peek
+ */
+void BulkItf_Pop(BulkInterfaceIds_t id);
 
 /* Private defines -----------------------------------------------------------*/
 
